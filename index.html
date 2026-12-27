@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSE721 Cryptography Project</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>CSE721 Project</h1>
+    <nav class="nav-boards">
+      <button class="nav-btn active" data-board="board-1">1. AES &amp; DES</button>
+      <button class="nav-btn" data-board="board-2">2. RSA &amp; ECC</button>
+      <button class="nav-btn" data-board="board-3">3. AES Modes</button>
+      <button class="nav-btn" data-board="board-4">4. Bonus</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== BOARD 1 ==================== -->
+    <section id="board-1" class="board active">
+      <h2>Board 1: AES-128 &amp; DES</h2>
+
+      <div class="card">
+        <h3>Keys</h3>
+        <div class="btn-row">
+          <button id="b1-gen-key" class="btn btn-primary">Generate Key</button>
+          <span id="b1-key-status" class="status-badge status-warn">No Key</span>
+        </div>
+        <div id="b1-key-box" class="mono-box">—</div>
+      </div>
+
+      <div class="card">
+        <h3>Input</h3>
+        <textarea id="b1-plaintext" placeholder="Plaintext..."></textarea>
+        <div class="btn-row">
+          <button id="b1-random-text" class="btn btn-secondary">Random Input</button>
+          <button id="b1-compare" class="btn btn-primary">Encrypt, Decrypt &amp; Compare</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>AES-128</h3>
+          <label for="b1-aes-ct">Ciphertext (Hex)</label>
+          <textarea id="b1-aes-ct"></textarea>
+          <div class="btn-row">
+            <button id="b1-aes-encrypt-btn" class="btn btn-primary">Encrypt</button>
+            <button id="b1-aes-decrypt-btn" class="btn btn-secondary">Decrypt</button>
+          </div>
+          <label for="b1-aes-pt">Plaintext</label>
+          <textarea id="b1-aes-pt"></textarea>
+        </div>
+
+        <div class="card">
+          <h3>DES (56-bit)</h3>
+          <label for="b1-des-ct">Ciphertext (Hex)</label>
+          <textarea id="b1-des-ct"></textarea>
+          <div class="btn-row">
+            <button id="b1-des-encrypt-btn" class="btn btn-primary">Encrypt</button>
+            <button id="b1-des-decrypt-btn" class="btn btn-secondary">Decrypt</button>
+          </div>
+          <label for="b1-des-pt">Plaintext</label>
+          <textarea id="b1-des-pt"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Table 1: Original Input</h3>
+        <div class="table-wrap">
+          <table id="b1-orig-table" class="bench-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th><th>Size</th><th>Padded Size</th><th>Enc (ms)</th><th>Dec (ms)</th><th>Total (ms)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="6" class="empty">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Table 2: Multi-Size (64 B, 512 B, 4 KB)</h3>
+        <textarea id="b1-table2-text" placeholder="Base text..."></textarea>
+        <div class="btn-row">
+          <button id="b1-run-manual-bench" class="btn btn-secondary">Compare Above Text</button>
+          <button id="b1-run-random-bench" class="btn btn-primary">Random &amp; Compare</button>
+        </div>
+        <div class="table-wrap">
+          <table id="b1-scaled-table" class="bench-table">
+            <thead>
+              <tr>
+                <th>Size</th><th>AES Enc</th><th>AES Dec</th><th>AES Total</th><th>DES Enc</th><th>DES Dec</th><th>DES Total</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="7" class="empty">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 2 ==================== -->
+    <section id="board-2" class="board">
+      <h2>Board 2: RSA (~700-bit) &amp; ECC (secp128r1)</h2>
+
+      <div class="card">
+        <h3>Keys &amp; Verification</h3>
+        <div class="btn-row">
+          <button id="b2-gen-keys" class="btn btn-primary">Generate Keys</button>
+          <span id="b2-key-status" class="status-badge status-warn">No Keys</span>
+        </div>
+        <div id="b2-key-box" class="mono-box">—</div>
+        <div id="b2-mr-results"></div>
+      </div>
+
+      <div class="card">
+        <h3>Input</h3>
+        <textarea id="b2-plaintext" placeholder="Plaintext..."></textarea>
+        <div class="btn-row">
+          <button id="b2-random-text" class="btn btn-secondary">Random Input</button>
+          <button id="b2-compare" class="btn btn-primary">Encrypt, Decrypt &amp; Compare</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>RSA</h3>
+          <label for="b2-rsa-ct">Ciphertext</label>
+          <textarea id="b2-rsa-ct"></textarea>
+          <div class="btn-row">
+            <button id="b2-rsa-encrypt-btn" class="btn btn-primary">Encrypt</button>
+            <button id="b2-rsa-decrypt-btn" class="btn btn-secondary">Decrypt</button>
+          </div>
+          <label for="b2-rsa-pt">Plaintext</label>
+          <textarea id="b2-rsa-pt"></textarea>
+        </div>
+
+        <div class="card">
+          <h3>ECC (secp128r1)</h3>
+          <label for="b2-ecc-ct">Ciphertext (C1, C2)</label>
+          <textarea id="b2-ecc-ct"></textarea>
+          <div class="btn-row">
+            <button id="b2-ecc-encrypt-btn" class="btn btn-primary">Encrypt</button>
+            <button id="b2-ecc-decrypt-btn" class="btn btn-secondary">Decrypt</button>
+          </div>
+          <label for="b2-ecc-pt">Plaintext</label>
+          <textarea id="b2-ecc-pt"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Table 1: Original Input</h3>
+        <div class="table-wrap">
+          <table id="b2-orig-table" class="bench-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th><th>Key Size</th><th>Input</th><th>Ciphertext</th><th>Enc (ms)</th><th>Dec (ms)</th><th>Total (ms)</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="7" class="empty">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Table 2: Multi-Size (64 B, 256 B, 512 B)</h3>
+        <textarea id="b2-table2-text" placeholder="Base text..."></textarea>
+        <div class="btn-row">
+          <button id="b2-run-manual-bench" class="btn btn-secondary">Compare Above Text</button>
+          <button id="b2-run-random-bench" class="btn btn-primary">Random &amp; Compare</button>
+        </div>
+        <div class="table-wrap">
+          <table id="b2-scaled-table" class="bench-table">
+            <thead>
+              <tr>
+                <th>Size</th><th>RSA Enc</th><th>RSA Dec</th><th>RSA Total</th><th>ECC Enc</th><th>ECC Dec</th><th>ECC Total</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="7" class="empty">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 3 ==================== -->
+    <section id="board-3" class="board">
+      <h2>Board 3: AES Modes (ECB, CBC, OFB)</h2>
+
+      <div class="card">
+        <h3>Keys &amp; IV</h3>
+        <div class="btn-row">
+          <button id="b3-gen-key" class="btn btn-primary">Generate Key</button>
+          <span id="b3-key-status" class="status-badge status-warn">No Key</span>
+        </div>
+        <div id="b3-key-box" class="mono-box">—</div>
+      </div>
+
+      <div class="card">
+        <h3>Input</h3>
+        <textarea id="b3-plaintext" placeholder="Plaintext..."></textarea>
+        <div class="btn-row">
+          <button id="b3-pattern-btn" class="btn btn-secondary">Repeating Pattern</button>
+          <button id="b3-random-text" class="btn btn-secondary">Random Input</button>
+          <button id="b3-run-all" class="btn btn-primary">Run All 3 Modes</button>
+        </div>
+      </div>
+
+      <div id="b3-modes-container"></div>
+
+      <div class="card">
+        <h3>Comparison Table</h3>
+        <div class="table-wrap">
+          <table id="b3-compare-table" class="bench-table">
+            <thead>
+              <tr>
+                <th>Mode</th><th>Enc</th><th>Dec</th><th>MAC</th><th>Total</th><th>Padding</th><th>Duplicates</th><th>Integrity</th><th>Security</th>
+              </tr>
+            </thead>
+            <tbody><tr><td colspan="9" class="empty">No data yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOARD 4 ==================== -->
+    <section id="board-4" class="board">
+      <h2>Board 4: Substitution Cipher Breaker</h2>
+
+      <div class="card">
+        <h3>Ciphertext</h3>
+        <textarea id="b4-ciphertext" rows="5" placeholder="Paste ciphertext..."></textarea>
+        <div class="btn-row">
+          <button id="b4-break-btn" class="btn btn-primary">Break Cipher</button>
+          <span id="b4-status-badge" class="status-badge status-warn">Idle</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Result</h3>
+        <p id="b4-final-meta" class="meta">Score: — | Time: —</p>
+        <textarea id="b4-recovered-pt" rows="6" readonly></textarea>
+        <label>Key Mapping (Cipher → Plain)</label>
+        <div id="b4-key-mapping" class="mono-box">—</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="task1.js"></script>
+  <script src="task2.js"></script>
+  <script src="task3.js"></script>
+  <script src="bonus.js"></script>
+</body>
+</html>
