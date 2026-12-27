@@ -1,3 +1,3 @@
-# CSE721 Cryptography Lab
+# CSE721 Cryptography Project
 
-Note: Copy your existing `backend/utils/math_utils.py` and `backend/utils/random_utils.py` into `backend/utils/` before running `python backend/app.py`.
+This project implements several cryptography algorithm and works with different types of operation modes.
